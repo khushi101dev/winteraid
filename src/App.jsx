@@ -1,4 +1,6 @@
+import { useState } from 'react'
 import './App.css'
+import NGODashboard from './NGODashboard.jsx'
 
 const iconShapes = {
   snowflake: (
@@ -46,7 +48,7 @@ function LineIcon({ name, className }) {
   )
 }
 
-function App() {
+function HomePage({ onOpenDashboard }) {
   return (
     <div className="app">
       <nav className="navbar">
@@ -85,6 +87,9 @@ function App() {
               <LineIcon name="arrow" className="button-icon" />
             </button>
             <button className="secondary-btn">Donate Resources</button>
+            <button className="volunteer-btn" onClick={onOpenDashboard}>
+              NGO Dashboard
+            </button>
           </div>
         </div>
       </section>
@@ -156,6 +161,16 @@ function App() {
       </footer>
     </div>
   )
+}
+
+function App() {
+  const [showDashboard, setShowDashboard] = useState(false)
+
+  if (showDashboard) {
+    return <NGODashboard onReturnHome={() => setShowDashboard(false)} />
+  }
+
+  return <HomePage onOpenDashboard={() => setShowDashboard(true)} />
 }
 
 export default App
