@@ -23,6 +23,18 @@ body {
   color: #176b87;
 }
 
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.brand-icon {
+  width: 24px;
+  height: 24px;
+  flex: none;
+}
+
 .nav-links {
   display: flex;
   gap: 30px;
@@ -47,6 +59,18 @@ button {
   color: white;
 }
 
+.primary-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.button-icon {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
 .hero {
   min-height: 510px;
   display: flex;
@@ -60,9 +84,18 @@ button {
 }
 
 .tagline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   color: #176b87;
   font-weight: bold;
   letter-spacing: 2px;
+}
+
+.tagline-icon {
+  width: 18px;
+  height: 18px;
+  flex: none;
 }
 
 .hero h1 {
@@ -133,12 +166,25 @@ button {
 
 .impact small {
   display: block;
-  margin-top: 20px;
+  margin-top: 16px;
   color: #647b8c;
+  font-size: 13px;
+  line-height: 1.5;
 }
 
 .help-card h3 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
   margin-bottom: 15px;
+}
+
+.help-card-icon {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  color: #176b87;
 }
 
 .help-card p {
@@ -168,15 +214,28 @@ footer {
   }
 
   .nav-links {
+    flex-basis: 100%;
+    justify-content: space-between;
     gap: 12px;
     flex-wrap: wrap;
+    order: 1;
+  }
+
+  .hero {
+    min-height: auto;
+    padding: 64px 8%;
   }
 
   .hero h1 {
-    font-size: 38px;
+    font-size: clamp(32px, 8vw, 38px);
   }
 
   .hero-buttons {
     flex-wrap: wrap;
+  }
+
+  .impact,
+  .help-section {
+    padding: 56px 6%;
   }
 }
