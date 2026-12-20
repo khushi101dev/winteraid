@@ -291,7 +291,11 @@ WinterAid is a functional hackathon prototype running in a local development env
 
 ## 🎥 Demo Video
 
-Demo video link will be added before final hackathon submission.
+Watch the complete WinterAid project demonstration:
+
+[▶ Watch WinterAid Demo Video on YouTube](https://youtu.be/gpPt96EJLLE)
+
+The demonstration showcases the complete donation-to-delivery workflow, including inventory updates, shelter request approval, resource allocation, delivery tracking, and local AWS Amplify Gen 3 backend integration.
 
 ## 👥 Team WinterAid
 
