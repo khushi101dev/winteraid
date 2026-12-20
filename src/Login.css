@@ -1,0 +1,413 @@
+
+/* =========================================
+   WinterAid — NGO Staff Login
+   ========================================= */
+
+   .wa-login-page,
+   .wa-login-page * {
+     box-sizing: border-box;
+   }
+   
+   .wa-login-page {
+     display: grid;
+     grid-template-columns: 46% 54%;
+     min-height: 100vh;
+     width: 100%;
+     background: #f8fafc;
+     font-family: 'Inter', 'Segoe UI', sans-serif;
+     text-align: left;
+   }
+   
+   /* Left branding section */
+   
+   .wa-login-brand {
+     position: relative;
+     display: flex;
+     flex-direction: column;
+     justify-content: space-between;
+     padding: 48px 56px;
+     background: linear-gradient(
+       145deg,
+       #0b1b30 0%,
+       #153456 60%,
+       #1d4b73 100%
+     );
+     color: #ffffff;
+     overflow: hidden;
+   }
+   
+   .wa-login-brand::before {
+     content: '';
+     position: absolute;
+     width: 420px;
+     height: 420px;
+     border: 1px solid rgba(255, 255, 255, 0.08);
+     border-radius: 50%;
+     top: -180px;
+     right: -180px;
+     pointer-events: none;
+   }
+   
+   .wa-login-brand::after {
+     content: '';
+     position: absolute;
+     width: 350px;
+     height: 350px;
+     border-radius: 50%;
+     background: rgba(147, 197, 253, 0.05);
+     bottom: -180px;
+     left: -120px;
+     pointer-events: none;
+   }
+   
+   .wa-brand-logo {
+     display: flex;
+     align-items: center;
+     gap: 12px;
+     font-size: 27px;
+     font-weight: 750;
+     letter-spacing: -0.8px;
+   }
+   
+   .wa-snowflake {
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     width: 46px;
+     height: 46px;
+     border-radius: 13px;
+     background: rgba(147, 197, 253, 0.15);
+     color: #93c5fd;
+     font-size: 30px;
+   }
+   
+   .wa-brand-content {
+     position: relative;
+     z-index: 1;
+     max-width: 500px;
+     margin: 60px 0;
+   }
+   
+   .wa-brand-tag {
+     display: inline-block;
+     margin-bottom: 20px;
+     color: #93c5fd;
+     font-size: 11px;
+     font-weight: 700;
+     letter-spacing: 2px;
+   }
+   
+   .wa-brand-content h1 {
+     margin: 0 0 24px;
+     color: #ffffff;
+     font-size: clamp(34px, 3.5vw, 52px);
+     line-height: 1.2;
+     font-weight: 750;
+     letter-spacing: -1.5px;
+   }
+   
+   .wa-brand-content p {
+     margin: 0;
+     color: #c3d4e7;
+     font-size: 16px;
+     line-height: 1.8;
+   }
+   
+   .wa-brand-features {
+     display: flex;
+     flex-direction: column;
+     gap: 17px;
+     margin-top: 36px;
+   }
+   
+   .wa-brand-features span {
+     color: #e2edf8;
+     font-size: 14px;
+     font-weight: 500;
+   }
+   
+   .wa-brand-footer {
+     position: relative;
+     z-index: 1;
+     padding-top: 24px;
+     border-top: 1px solid rgba(255, 255, 255, 0.15);
+     color: #a9bfd7;
+     font-size: 13px;
+   }
+   
+   /* Right login section */
+   
+   .wa-login-panel {
+     position: relative;
+     display: flex;
+     flex-direction: column;
+     align-items: center;
+     justify-content: center;
+     padding: 64px 40px 90px;
+     background: #f8fafc;
+   }
+   
+   .wa-login-card {
+     width: 100%;
+     max-width: 430px;
+     padding: 40px;
+     background: #ffffff;
+     border: 1px solid #e2e8f0;
+     border-radius: 20px;
+     box-shadow: 0 12px 40px rgba(15, 23, 42, 0.06);
+   }
+   
+   .wa-portal-label {
+     display: inline-block;
+     margin-bottom: 16px;
+     padding: 7px 11px;
+     border-radius: 6px;
+     background: #eff6ff;
+     color: #2563eb;
+     font-size: 10px;
+     font-weight: 750;
+     letter-spacing: 1.2px;
+   }
+   
+   .wa-login-card h2 {
+     margin: 0 0 10px;
+     color: #0f172a;
+     font-size: 32px;
+     line-height: 1.2;
+     font-weight: 750;
+     letter-spacing: -1px;
+   }
+   
+   .wa-login-subtitle {
+     margin: 0 0 30px;
+     color: #64748b;
+     font-size: 14px;
+     line-height: 1.7;
+   }
+   
+   /* Form fields */
+   
+   .wa-form-group {
+     margin-bottom: 22px;
+   }
+   
+   .wa-form-group label {
+     display: block;
+     margin-bottom: 9px;
+     color: #334155;
+     font-size: 13px;
+     font-weight: 650;
+   }
+   
+   .wa-form-group input {
+     display: block;
+     width: 100%;
+     height: 48px;
+     padding: 0 14px;
+     border: 1px solid #cbd5e1;
+     border-radius: 9px;
+     background: #ffffff;
+     color: #0f172a;
+     font-family: inherit;
+     font-size: 14px;
+     outline: none;
+     transition: border-color 0.2s, box-shadow 0.2s;
+   }
+   
+   .wa-form-group input::placeholder {
+     color: #94a3b8;
+   }
+   
+   .wa-form-group input:focus {
+     border-color: #3b82f6;
+     box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+   }
+   
+   .wa-form-group input:disabled {
+     background: #f1f5f9;
+     cursor: not-allowed;
+   }
+   
+   .wa-password-wrapper {
+     position: relative;
+   }
+   
+   .wa-password-wrapper input {
+     padding-right: 70px;
+   }
+   
+   .wa-password-toggle {
+     position: absolute;
+     top: 50%;
+     right: 10px;
+     transform: translateY(-50%);
+     padding: 6px 8px;
+     border: none;
+     background: transparent;
+     color: #2563eb;
+     font-family: inherit;
+     font-size: 12px;
+     font-weight: 650;
+     cursor: pointer;
+   }
+   
+   .wa-password-toggle:hover {
+     color: #1e40af;
+   }
+   
+   /* Sign-in button */
+   
+   .wa-signin-button {
+     width: 100%;
+     min-height: 49px;
+     margin-top: 5px;
+     padding: 12px;
+     border: none;
+     border-radius: 9px;
+     background: #173b65;
+     color: #ffffff;
+     font-family: inherit;
+     font-size: 14px;
+     font-weight: 650;
+     cursor: pointer;
+     transition: background 0.2s, box-shadow 0.2s;
+   }
+   
+   .wa-signin-button:hover:not(:disabled) {
+     background: #102d4d;
+     box-shadow: 0 5px 15px rgba(23, 59, 101, 0.2);
+   }
+   
+   .wa-signin-button:disabled,
+   .wa-password-toggle:disabled {
+     opacity: 0.65;
+     cursor: not-allowed;
+   }
+   
+   .wa-login-page button:focus-visible {
+     outline: 3px solid #60a5fa;
+     outline-offset: 3px;
+   }
+   
+   /* Error messages */
+   
+   .wa-login-error {
+     margin-bottom: 18px;
+     padding: 12px 14px;
+     border: 1px solid #fecaca;
+     border-radius: 8px;
+     background: #fef2f2;
+     color: #b91c1c;
+     font-size: 13px;
+     line-height: 1.6;
+     overflow-wrap: anywhere;
+   }
+   
+   /* Security information */
+   
+   .wa-login-security {
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     gap: 8px;
+     margin-top: 24px;
+     padding: 14px 0;
+     border-bottom: 1px solid #e2e8f0;
+     color: #64748b;
+     font-size: 12px;
+   }
+   
+   .wa-login-help {
+     margin: 20px 0 0;
+     color: #64748b;
+     font-size: 12px;
+     line-height: 1.6;
+     text-align: center;
+   }
+   
+   .wa-login-footer {
+     position: absolute;
+     bottom: 25px;
+     left: 0;
+     width: 100%;
+     padding: 0 20px;
+     color: #64748b;
+     font-size: 12px;
+     text-align: center;
+   }
+   
+   /* Tablet layout */
+   
+   @media (max-width: 1024px) {
+     .wa-login-brand {
+       padding: 36px;
+     }
+   
+     .wa-login-panel {
+       padding: 40px 24px 80px;
+     }
+   
+     .wa-login-card {
+       padding: 30px;
+     }
+   }
+   
+   /* Mobile layout */
+   
+   @media (max-width: 768px) {
+     .wa-login-page {
+       grid-template-columns: 1fr;
+     }
+   
+     .wa-login-brand {
+       padding: 28px 24px;
+     }
+   
+     .wa-brand-content {
+       margin: 32px 0 10px;
+     }
+   
+     .wa-brand-content h1 {
+       font-size: 30px;
+       letter-spacing: -0.7px;
+     }
+   
+     .wa-brand-content p {
+       font-size: 14px;
+     }
+   
+     .wa-brand-features,
+     .wa-brand-footer {
+       display: none;
+     }
+   
+     .wa-login-panel {
+       padding: 30px 20px 80px;
+     }
+   
+     .wa-login-card {
+       max-width: 460px;
+       padding: 28px 24px;
+       border-radius: 16px;
+     }
+   
+     .wa-login-card h2 {
+       font-size: 28px;
+     }
+   
+     .wa-form-group input {
+       font-size: 16px;
+     }
+   }
+   
+   @media (max-width: 360px) {
+     .wa-login-panel {
+       padding-left: 12px;
+       padding-right: 12px;
+     }
+   
+     .wa-login-card {
+       padding: 24px 18px;
+     }
+   }
+   

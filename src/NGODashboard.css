@@ -3438,3 +3438,299 @@
   border: 1px solid #f1e2de;
   border-radius: 4px;
 }
+
+
+/* =========================================
+   Authenticated profile and logout
+   ========================================= */
+
+   .ngo-logout-button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 42px;
+    padding: 11px 14px;
+    margin: 6px 0 12px;
+    border: 1px solid rgba(248, 113, 113, 0.18);
+    border-radius: 8px;
+    background: rgba(239, 68, 68, 0.08);
+    color: #f87171;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+  }
+  
+  .ngo-logout-button svg {
+    flex-shrink: 0;
+  }
+  
+  .ngo-logout-button:hover:not(:disabled) {
+    background: rgba(239, 68, 68, 0.18);
+    color: #fca5a5;
+  }
+  
+  .ngo-logout-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  
+  .ngo-logout-button:focus-visible {
+    outline: 2px solid #f87171;
+    outline-offset: 3px;
+  }
+  
+  .ngo-sidebar-profile strong {
+    overflow-wrap: anywhere;
+  }
+  
+  .ngo-sidebar-profile small {
+    font-size: 11px;
+  }
+  
+/* =========================================
+   Sidebar logout responsive fix
+   ========================================= */
+
+/* Allow sidebar scrolling on shorter screens */
+
+.ngo-sidebar {
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: #365b73 transparent;
+}
+
+.ngo-sidebar > * {
+  flex-shrink: 0;
+}
+
+.ngo-sidebar-bottom {
+  flex-shrink: 0;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+/* Expanded sidebar logout */
+
+.ngo-logout-button {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 38px;
+  padding: 9px 10px;
+  margin: 6px 0;
+  gap: 9px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.ngo-logout-button svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+/* Collapsed desktop sidebar */
+
+@media (min-width: 761px) {
+
+  .ngo-dashboard--sidebar-collapsed
+  .ngo-logout-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 42px;
+    padding: 10px 0;
+    gap: 0;
+  }
+
+  .ngo-dashboard--sidebar-collapsed
+  .ngo-logout-button > span {
+    display: none;
+  }
+
+  .ngo-dashboard--sidebar-collapsed
+  .ngo-logout-button svg {
+    width: 21px;
+    height: 21px;
+  }
+
+  .ngo-dashboard--sidebar-collapsed
+  .ngo-sidebar-profile {
+    justify-content: center;
+    padding: 10px 0;
+  }
+}
+
+/* Mobile sidebar */
+
+@media (max-width: 760px) {
+
+  .ngo-logout-button {
+    justify-content: flex-start;
+    padding: 11px 12px;
+    gap: 10px;
+  }
+
+  .ngo-logout-button > span {
+    display: inline;
+  }
+}
+
+
+/* Live delivery status styling */
+
+.ngo-status--dispatched {
+  color: #6d4da1;
+  background: #f1ebfa;
+  border-color: #e3d8f3;
+}
+
+
+/* Secondary button styling */
+
+.ngo-button.ngo-button--secondary {
+  border-color: #dfe7ec;
+}
+
+
+/* Disabled dashboard buttons */
+
+.ngo-button:disabled,
+.ngo-button:disabled:hover {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+
+/* Live Deliveries page layout */
+
+.ngo-deliveries-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  gap: 16px;
+}
+
+.ngo-deliveries-layout > .ngo-panel {
+  min-width: 0;
+  margin-bottom: 0;
+}
+
+@media (max-width: 760px) {
+  .ngo-deliveries-layout {
+    gap: 12px;
+  }
+}
+
+
+/* Live delivery timeline improvements */
+
+.ngo-deliveries-layout .ngo-timeline-list {
+  gap: 14px;
+  padding: 16px;
+}
+
+.ngo-deliveries-layout .ngo-timeline-card {
+  padding: 16px;
+  border-radius: 8px;
+}
+
+.ngo-deliveries-layout .ngo-timeline-card__header {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.ngo-deliveries-layout .ngo-timeline-card__header strong {
+  font-size: 13px;
+}
+
+.ngo-deliveries-layout .ngo-timeline-card__header > div > span {
+  font-size: 12px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.ngo-deliveries-layout .ngo-timeline-card__progress {
+  height: 6px;
+  margin: 14px 0 18px;
+}
+
+.ngo-deliveries-layout .ngo-timeline__step {
+  min-height: 38px;
+}
+
+.ngo-deliveries-layout .ngo-timeline__stage {
+  flex-wrap: wrap;
+  font-size: 12px;
+}
+
+.ngo-deliveries-layout .ngo-timeline__step time {
+  color: #596f7e;
+  font-size: 11px;
+}
+
+@media (max-width: 480px) {
+  .ngo-deliveries-layout .ngo-timeline-list {
+    padding: 10px;
+  }
+
+  .ngo-deliveries-layout .ngo-timeline-card {
+    padding: 12px;
+  }
+
+  .ngo-deliveries-layout .ngo-timeline__step time {
+    white-space: normal;
+  }
+}
+
+/* Live delivery workflow responsiveness */
+
+.ngo-deliveries-layout .ngo-workflow-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 24px 16px 16px;
+}
+
+.ngo-deliveries-layout .ngo-workflow {
+  width: 100%;
+  min-width: 520px;
+}
+
+.ngo-deliveries-layout .ngo-workflow__stage strong {
+  max-width: none;
+  font-size: 12px;
+  text-align: center;
+}
+
+.ngo-deliveries-layout .ngo-workflow__stage small {
+  font-size: 10px;
+}
+
+.ngo-deliveries-layout .ngo-workflow-completion {
+  padding: 10px 16px;
+  gap: 12px;
+}
+
+.ngo-deliveries-layout .ngo-workflow-completion strong {
+  font-size: 12px;
+}
+
+@media (max-width: 760px) {
+  .ngo-deliveries-layout .ngo-workflow-scroll {
+    padding: 20px 12px 14px;
+  }
+
+  .ngo-deliveries-layout .ngo-workflow {
+    min-width: 480px;
+  }
+
+  .ngo-deliveries-layout .ngo-workflow-completion {
+    padding: 8px 12px;
+  }
+}
