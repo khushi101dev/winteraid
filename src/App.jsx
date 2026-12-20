@@ -1,6 +1,8 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import './App.css'
 import NGODashboard from './NGODashboard.jsx'
+import Login from './Login.jsx'
+import { backend } from './lib/amplify'
 
 const iconShapes = {
   snowflake: (
@@ -163,14 +165,184 @@ function HomePage({ onOpenDashboard }) {
   )
 }
 
-function App() {
-  const [showDashboard, setShowDashboard] = useState(false)
 
-  if (showDashboard) {
-    return <NGODashboard onReturnHome={() => setShowDashboard(false)} />
+function App() {
+  const [page, setPage] = useState('home')
+  const [user, setUser] = useState(null)
+  const [checkingSession, setCheckingSession] = useState(true)
+  const [authError, setAuthError] = useState('')
+  const [loggingOut, setLoggingOut] = useState(false)
+
+  // Restore an existing authenticated session.
+  useEffect(() => {
+    let active = true
+
+    async function restoreSession() {
+      try {
+        const { data, error } =
+          await backend.auth.getSession()
+
+        if (error) {
+          throw new Error(error.message)
+        }
+
+        if (!data?.session?.user) return
+
+        // Verify that the signed-in user is authorized.
+        const { data: inventory, error: accessError } =
+          await backend
+            .from('inventory')
+            .select('resource')
+            .limit(1)
+
+        if (accessError) {
+          throw new Error(accessError.message)
+        }
+
+        if (!inventory?.length) {
+          await backend.auth.signOut()
+          return
+        }
+
+        if (active) {
+          setUser(data.session.user)
+          setPage('dashboard')
+        }
+
+      } catch {
+        if (active) {
+          setUser(null)
+          setAuthError(
+            'Unable to verify your session. Please sign in again.'
+          )
+        }
+      } finally {
+        if (active) {
+          setCheckingSession(false)
+        }
+      }
+    }
+
+    restoreSession()
+
+    return () => {
+      active = false
+    }
+  }, [])
+
+  // Open the protected NGO portal.
+  function handleOpenDashboard() {
+    setPage(user ? 'dashboard' : 'login')
   }
 
-  return <HomePage onOpenDashboard={() => setShowDashboard(true)} />
+  // Called after successful login and authorization.
+  function handleLogin(authenticatedUser) {
+    setUser(authenticatedUser)
+    setAuthError('')
+    setPage('dashboard')
+  }
+
+  // End the authenticated session.
+  async function handleLogout() {
+    if (loggingOut) return
+
+    setLoggingOut(true)
+    setAuthError('')
+
+    try {
+      const { error } = await backend.auth.signOut()
+
+      if (error) {
+        throw new Error(error.message)
+      }
+
+      setUser(null)
+      setPage('login')
+
+    } catch {
+      setAuthError(
+        'Unable to sign out. Please try again.'
+      )
+    } finally {
+      setLoggingOut(false)
+    }
+  }
+
+  // Session verification loading screen.
+  if (checkingSession) {
+    return (
+      <div
+        style={{
+          minHeight: '100vh',
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'center',
+          background: '#f8fafc',
+          color: '#173b65',
+          gap: '14px',
+        }}
+      >
+        <span style={{ fontSize: '42px' }}>❄</span>
+        <h2>WinterAid</h2>
+        <p role="status">Checking your session...</p>
+      </div>
+    )
+  }
+
+  // Login page.
+  if (page === 'login') {
+    return <Login onLogin={handleLogin} />
+  }
+
+  // Protected dashboard.
+  if (page === 'dashboard' && user) {
+    return (
+      <>
+        {authError && (
+          <div
+            role="alert"
+            style={{
+              padding: '12px',
+              background: '#fef2f2',
+              color: '#b91c1c',
+              textAlign: 'center',
+            }}
+          >
+            {authError}
+          </div>
+        )}
+
+        <NGODashboard
+          user={user}
+          onLogout={handleLogout}
+          loggingOut={loggingOut}
+          onReturnHome={() => setPage('home')}
+        />
+      </>
+    )
+  }
+
+  // Public homepage.
+  return (
+    <>
+      {authError && (
+        <div
+          role="alert"
+          style={{
+            padding: '12px',
+            background: '#fef2f2',
+            color: '#b91c1c',
+            textAlign: 'center',
+          }}
+        >
+          {authError}
+        </div>
+      )}
+
+      <HomePage onOpenDashboard={handleOpenDashboard} />
+    </>
+  )
 }
 
 export default App
